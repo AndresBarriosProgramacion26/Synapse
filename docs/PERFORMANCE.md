@@ -2,11 +2,15 @@
 
 [Overview](../README.md) · [Roadmap](ROADMAP.md) · [Context and usage](CONTEXT.md)
 
-These numbers come from one **reference PC**: Ryzen 9 5900X, RTX 3080 10 GB, 32 GB of memory, Windows 11. Yours will differ. Run [the benchmark](../tools/bench.py) on your own model before changing GPU layers or threads:
+These numbers come from one **reference PC**: Ryzen 9 5900X, RTX 3080 10 GB, 32 GB of memory, Windows 11. Yours will differ. Run [the benchmark](../tools/bench.py) on your own model before changing GPU layers or threads.
+
+From the repository root, replace the first path after the script name with the folder containing `llama-bench.exe` and the second with your local `.gguf` model file. In PowerShell, quote each path separately if it contains spaces:
 
 ```powershell
-.venv\Scripts\python tools\bench.py C:\llama.cpp C:\Models\model.gguf --layers 40 --threads 4,8
+.venv\Scripts\python tools\bench.py "C:\Local Tools\llama.cpp" "D:\Local Models\model.gguf" --layers 40 --threads "4,8"
 ```
+
+To see the available options, activate the environment with the engine dependencies installed and run `python tools/bench.py --help`.
 
 ## Throughput · 20 December 2026
 
